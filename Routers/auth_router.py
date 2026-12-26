@@ -21,7 +21,9 @@ async def enter_user(background_tasks: BackgroundTasks, phone: str = Form(...)):
         raise Network_Exeptions.raise422(details="شماره موبایل وارد شده معتبر نمی باشد")
 
     from Entities.Database import game_database
+    from Entities.Api_Services.social.security import check_rate_limit
     if not static_functions.is_bot_phone(clean_phone):
+        check_rate_limit(clean_phone, "auth_enter")
         config_data = game_database.config_manager.read_config() or {}
         maint_msg = static_functions.get_maintenance_block(config_data)
         if maint_msg:
@@ -51,7 +53,9 @@ async def enter_code(phone: str = Form(...), code: str = Form(...), device_id: s
         raise Network_Exeptions.raise422(details="شماره موبایل وارد شده معتبر نمی باشد")
 
     from Entities.Database import game_database
+    from Entities.Api_Services.social.security import check_rate_limit
     if not static_functions.is_bot_phone(clean_phone):
+        check_rate_limit(clean_phone, "auth_code")
         config_data = game_database.config_manager.read_config() or {}
         maint_msg = static_functions.get_maintenance_block(config_data)
         if maint_msg:

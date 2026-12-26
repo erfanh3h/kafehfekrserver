@@ -94,8 +94,6 @@ def is_bot_phone(phone: str) -> bool:
         clean in KNOWN_BOT_PHONES
         or clean.startswith("bot_")
         or clean.startswith("test_bot")
-        or clean.endswith("1234567")
-        or (len(clean) == 11 and len(set(clean[2:])) <= 1)
     ):
         return True
     try:

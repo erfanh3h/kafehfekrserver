@@ -15,6 +15,8 @@ RATE_LIMIT_RULES: dict[str, tuple[int, float]] = {
     "game_invite": (15, 60.0),         # max 15 game invites per 60s
     "clan_create": (3, 300.0),         # max 3 clan creations per 5 min
     "report": (10, 300.0),             # max 10 reports per 5 min
+    "auth_enter": (5, 300.0),          # max 5 OTP sends per 5 min per phone
+    "auth_code": (10, 300.0),          # max 10 OTP verifications per 5 min per phone
 }
 
 FORBIDDEN_WORDS = ("admin_system", "system_root", "<script", "javascript:")
